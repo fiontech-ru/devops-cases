@@ -70,6 +70,18 @@ IPv4-сокета не было. Исправлено явным `listen = 0.0.0
     - [TICKET-3 — healthcheck Redis и env_file (DevOps)](./multi-env-docker-compose/tickets/TICKET-3.md)
     - [TICKET-4 — проверка env-переменных внутри контейнера (Dev)](./multi-env-docker-compose/tickets/TICKET-4.md)
 
+### [Нарушение сетевой изоляции при rollback production](./docker-cross-env-routing/)
+
+После rollback PHP-контейнер prod содержал нужную версию, но HTTP
+возвращал код другой версии, а dev/staging — обе версии попеременно.
+Вероятная причина — общий алиас `app` в сети `nginxproxyman`.
+После исправления сетевой конфигурации контрольный rollback:
+30/30 корректных HTTP-ответов.
+
+- [Обзор кейса](./docker-cross-env-routing/README.md)
+- Тикеты:
+    - [TICKET-1 — неверная версия после rollback](./docker-cross-env-routing/tickets/TICKET-1.md)
+
 ## Структура репозитория
 
 ```text
@@ -95,13 +107,17 @@ devops-cases/
 │   ├── README.md          # обзор, аудит, результат
 │   └── tickets/
 │       └── TICKET-1.md    # аудит и обновление
-└── multi-env-docker-compose/
-    ├── README.md          # проблема, роли, решение, что пошло не так
+├── multi-env-docker-compose/
+│   ├── README.md          # проблема, роли, решение, что пошло не так
+│   └── tickets/
+│       ├── TICKET-1.md    # эпик: изоляция окружений (CTO)
+│       ├── TICKET-2.md    # mysql_migrator (Dev)
+│       ├── TICKET-3.md    # healthcheck Redis и env_file (DevOps)
+│       └── TICKET-4.md    # проверка env-переменных (Dev)
+└── docker-cross-env-routing/
+    ├── README.md          # диагностика, RCA, решение, результат
     └── tickets/
-        ├── TICKET-1.md    # эпик: изоляция окружений (CTO)
-        ├── TICKET-2.md    # mysql_migrator (Dev)
-        ├── TICKET-3.md    # healthcheck Redis и env_file (DevOps)
-        └── TICKET-4.md    # проверка env-переменных (Dev)
+        └── TICKET-1.md    # неверная версия после rollback
 ```
 
 ## Формат кейса
