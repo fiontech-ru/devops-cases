@@ -82,6 +82,19 @@ IPv4-сокета не было. Исправлено явным `listen = 0.0.0
 - Тикеты:
     - [TICKET-1 — неверная версия после rollback](./docker-cross-env-routing/tickets/TICKET-1.md)
 
+### [CI/CD для dev/staging/prod: GitLab Flow с ветками окружений на GitHub Actions](./ci-cd-github-actions/)
+
+Продолжение кейса изоляции окружений: CI на PR, GHCR-образы по SHA,
+продвижение `main → staging → production` через Makefile и GitHub Actions,
+approve production, rollback и журнал деплоев. Учитывает сетевой
+инцидент кейса 6: контрольный rollback — 30/30 корректных HTTP-ответов.
+
+- [Обзор кейса](./ci-cd-github-actions/README.md)
+- Тикеты:
+    - [TICKET-5 — эпик: автоматизация CI/CD](./ci-cd-github-actions/tickets/TICKET-5.md)
+    - [TICKET-6 — продвижение релизов](./ci-cd-github-actions/tickets/TICKET-6.md)
+    - [TICKET-7 — rollback и проверка версии](./ci-cd-github-actions/tickets/TICKET-7.md)
+
 ## Структура репозитория
 
 ```text
@@ -114,10 +127,16 @@ devops-cases/
 │       ├── TICKET-2.md    # mysql_migrator (Dev)
 │       ├── TICKET-3.md    # healthcheck Redis и env_file (DevOps)
 │       └── TICKET-4.md    # проверка env-переменных (Dev)
-└── docker-cross-env-routing/
-    ├── README.md          # диагностика, RCA, решение, результат
+├── docker-cross-env-routing/
+│   ├── README.md          # диагностика, RCA, решение, результат
+│   └── tickets/
+│       └── TICKET-1.md    # неверная версия после rollback
+└── ci-cd-github-actions/
+    ├── README.md          # GitLab Flow, CI/CD, rollback
     └── tickets/
-        └── TICKET-1.md    # неверная версия после rollback
+        ├── TICKET-5.md    # эпик: автоматизация CI/CD
+        ├── TICKET-6.md    # продвижение релизов
+        └── TICKET-7.md    # rollback и проверка версии
 ```
 
 ## Формат кейса
@@ -140,6 +159,11 @@ devops-cases/
 потому что диагностики как отдельного этапа не было — было
 измерение и целенаправленная оптимизация.
 2. **tickets/** — один тикет на задачу/инцидент.
+
+Комплексная инфраструктурная задача (как multi-env-docker-compose и
+ci-cd-github-actions): README с архитектурой, ролями, решением и
+результатами; отдельные тикеты на эпик и подзадачи, ссылки на ранее
+выполненные задачи и связанные инциденты.
 
 ## Автор
 
